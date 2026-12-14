@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>7b1f5c2e-3a49-4d8e-9c61-2f0a84e5b1d7</UserSecretsId>
+    <FrontendDir>$(MSBuildProjectDirectory)/../frontend</FrontendDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="3.4.3" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Screenshot\" />
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
+  <!-- Build the React app into wwwroot when publishing, so one publish output contains both
+       the API and the frontend. Skip with: dotnet publish -p:SkipFrontendBuild=true -->
+  <Target Name="BuildFrontend" BeforeTargets="Publish"
+          Condition="Exists('$(FrontendDir)/package.json') and '$(SkipFrontendBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="$(FrontendDir)"
+          Condition="!Exists('$(FrontendDir)/node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(FrontendDir)" />
+  </Target>
+
+</Project>

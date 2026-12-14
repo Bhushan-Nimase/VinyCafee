@@ -1,0 +1,39 @@
+@VelvetVinylApi_HostAddress = https://localhost:7114
+
+# 1. TEST REGISTER
+POST {{VelvetVinylApi_HostAddress}}/api/register
+Content-Type: application/json
+
+{
+  "username": "Test User",
+  "email": "test@demo.com",
+  "password": "123",
+  "role": "Customer"
+}
+
+###
+
+POST {{VelvetVinylApi_HostAddress}}/api/login
+Content-Type: application/json
+
+{
+  "email": "test@demo.com",
+  "password": "123"
+}
+
+###
+
+GET {{VelvetVinylApi_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+POST {{VelvetVinylApi_HostAddress}}/api/order
+Content-Type: application/json
+Authorization: Bearer PASTE_YOUR_LONG_TOKEN_HERE
+
+{
+  "customerName": "Test User",
+  "totalAmount": 500.00,
+  "orderDate": "2025-01-01T12:00:00"
+}
